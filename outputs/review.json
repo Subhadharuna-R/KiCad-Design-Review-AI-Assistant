@@ -1,0 +1,65 @@
+{
+    "project_name": "demo_sensor_node",
+    "issues": [
+        {
+            "type": "missing_footprint",
+            "component": "D1",
+            "severity": "warning",
+            "message": "Component has no footprint"
+        },
+        {
+            "type": "single_pin_net",
+            "net": "/SENS_INTR",
+            "severity": "warning",
+            "message": "Net has only one connected pin",
+            "connections": [
+                {
+                    "component": "U2",
+                    "pin": "6",
+                    "pin_name": "PB1_6"
+                }
+            ]
+        },
+        {
+            "type": "single_pin_net",
+            "net": "unconnected-(U2-PB4-Pad3)",
+            "severity": "warning",
+            "message": "Net has only one connected pin",
+            "connections": [
+                {
+                    "component": "U2",
+                    "pin": "3",
+                    "pin_name": "PB4_3"
+                }
+            ]
+        },
+        {
+            "type": "single_pin_net",
+            "net": "unconnected-(U2-PB5-Pad1)",
+            "severity": "warning",
+            "message": "Net has only one connected pin",
+            "connections": [
+                {
+                    "component": "U2",
+                    "pin": "1",
+                    "pin_name": "PB5_1"
+                }
+            ]
+        },
+        {
+            "type": "inconsistent_footprint",
+            "value": "4.7k",
+            "severity": "warning",
+            "components": [
+                "R1",
+                "R2"
+            ],
+            "footprints": [
+                "Resistor_SMD:R_0603_1608Metric",
+                "Resistor_SMD:R_0805_2012Metric"
+            ],
+            "message": "Components with the same value have different footprints"
+        }
+    ],
+    "ai_review": "**Demo Sensor Node \u2013 Quick KiCad Design Review**\n\n| Section | Comments |\n|---------|----------|\n| **Project overview** | 13 parts, 12 nets. The board supplies 5\u202fV (J1) \u2192 AMS1117\u20113.3 \u2192 3.3\u202fV rail, an ATtiny85, a small I\u00b2C temperature sensor, a green LED, and a few pull\u2011up / bias resistors. |\n| **Confirmed rule\u2011based findings** | 1. **Missing footprint \u2013 D1** \u2013 the LED has no footprint assigned (warning). 2. **Single\u2011pin nets** \u2013 three nets contain only one pin: <br>\u2003\u2022 `/SENS_INTR` (only PB1 of U2) <br>\u2003\u2022 `unconnected-(U2-PB4-Pad3)` (only PB4) <br>\u2003\u2022 `unconnected-(U2-PB5-Pad1)` (only PB5). <br>These are flagged because they are likely unintended floating pins. 3. **Inconsistent footprints** \u2013 R1 (0603) and R2 (0805) both have the same value (4.7\u202fk\u03a9) but use different package sizes. This is only a warning; it does not break the circuit but may affect BOM or assembly. |\n| **Other observations that the data support** | 1. **Undefined resistor value \u2013 R4** \u2013 the BOM lists the value as \u201cR\u201d. The net connects +3.3\u202fV to the sensor\u2019s INT pin, so a pull\u2011up resistor is intended, but the resistance is unknown. <br>2. **No decoupling capacitor shown for the ATtiny85 (U2)** \u2013 typical designs place a 0.1\u202f\u00b5F capacitor close to VCC/GND pins. The netlist only shows C2 (22\u202f\u00b5F) and C3 (100\u202fnF) on the +3.3\u202fV rail, not a local bypass for the MCU. <br>3. **Pull\u2011up resistors on I\u00b2C lines** \u2013 R1 and R2 are correctly tied to +3.3\u202fV and to SDA/SCL, but the different footprints may cause a mismatch in board space. <br>4. **LED driver path** \u2013 D1\u2019s anode is tied to R3 (330\u202f\u03a9) which is driven by PB3 (U2 pin\u202f2). The cathode goes to GND, which is fine, but the missing footprint for D1 must be added before layout. |\n| **Recommendations (manual verification needed)** | \u2022 **Add a footprint for D1** \u2013 choose a standard 0805 or 1206 LED footprint that matches the physical part. <br>\u2022 **Resolve the single\u2011pin nets** \u2013 either connect the floating pins to their intended nets (e.g., tie PB4/PB5 to a reset line or leave them NC with a \u201cno\u2011connect\u201d flag) and give `/SENS_INTR` a destination (perhaps to a host MCU or external interrupt line). <br>\u2022 **Standardise resistor footprints** \u2013 pick either 0603 or 0805 for all 4.7\u202fk\u03a9 pull\u2011ups to simplify assembly and BOM. <br>\u2022 **Specify R4\u2019s value** \u2013 decide on a pull\u2011up (typical 10\u202fk\u03a9) or other bias resistor and update the BOM/footprint. <br>\u2022 **Add a local 0.1\u202f\u00b5F decoupling capacitor** near the ATtiny85 VCC pin (U2 pin\u202f8) and ground. <br>\u2022 **Check that the ferrite bead L1** is correctly oriented (pin\u202f1 to +3.3\u202fV rail, pin\u202f2 to sensor VDD) and that its current rating matches the sensor\u2019s consumption. |\n| **Limitations of this review** | \u2022 The analysis is based only on the supplied BOM, netlist and rule\u2011based findings. It does **not** include the schematic geometry, board layout, clearance checks, thermal analysis, or any hidden nets that may exist in the full KiCad project. <br>\u2022 Values such as the sensor\u2019s supply current, LED forward voltage, or regulator dropout are not known here, so power\u2011budget or voltage\u2011drop concerns cannot be fully assessed. <br>\u2022 Any design intent (e.g., deliberately leaving pins unconnected) cannot be inferred; the reviewer flags them for the designer\u2019s confirmation. |\n| **Bottom line** | The design is mostly complete, but you should fix the missing LED footprint, clarify the three single\u2011pin nets, decide on a proper value for R4, add a local MCU bypass capacitor, and consider using a single resistor package size for the I\u00b2C pull\u2011ups. Once these items are addressed, the board should be ready for layout and fabrication. |\n"
+}

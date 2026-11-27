@@ -1,0 +1,137 @@
+{
+    "project_name": "demo_sensor_node",
+    "total_unique_parts": 13,
+    "total_components": 13,
+    "components": [
+        {
+            "reference": "C1",
+            "references": [
+                "C1"
+            ],
+            "value": "10uF",
+            "footprint": "Capacitor_SMD:C_0805_2012Metric",
+            "quantity": 1,
+            "datasheet": null
+        },
+        {
+            "reference": "C2",
+            "references": [
+                "C2"
+            ],
+            "value": "22uF",
+            "footprint": "Capacitor_SMD:C_0805_2012Metric",
+            "quantity": 1,
+            "datasheet": null
+        },
+        {
+            "reference": "C3",
+            "references": [
+                "C3"
+            ],
+            "value": "100nF",
+            "footprint": "Capacitor_SMD:C_0603_1608Metric",
+            "quantity": 1,
+            "datasheet": null
+        },
+        {
+            "reference": "D1",
+            "references": [
+                "D1"
+            ],
+            "value": "LED_GREEN",
+            "footprint": null,
+            "quantity": 1,
+            "datasheet": null
+        },
+        {
+            "reference": "J1",
+            "references": [
+                "J1"
+            ],
+            "value": "Power_In",
+            "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+            "quantity": 1,
+            "datasheet": null
+        },
+        {
+            "reference": "L1",
+            "references": [
+                "L1"
+            ],
+            "value": "BLM18PG121SN1",
+            "footprint": "Inductor_SMD:L_0603_1608Metric",
+            "quantity": 1,
+            "datasheet": null
+        },
+        {
+            "reference": "R1",
+            "references": [
+                "R1"
+            ],
+            "value": "4.7k",
+            "footprint": "Resistor_SMD:R_0603_1608Metric",
+            "quantity": 1,
+            "datasheet": null
+        },
+        {
+            "reference": "R2",
+            "references": [
+                "R2"
+            ],
+            "value": "4.7k",
+            "footprint": "Resistor_SMD:R_0805_2012Metric",
+            "quantity": 1,
+            "datasheet": null
+        },
+        {
+            "reference": "R3",
+            "references": [
+                "R3"
+            ],
+            "value": "330",
+            "footprint": "Resistor_SMD:R_0603_1608Metric",
+            "quantity": 1,
+            "datasheet": null
+        },
+        {
+            "reference": "R4",
+            "references": [
+                "R4"
+            ],
+            "value": "R",
+            "footprint": "Resistor_SMD:R_0603_1608Metric",
+            "quantity": 1,
+            "datasheet": null
+        },
+        {
+            "reference": "U1",
+            "references": [
+                "U1"
+            ],
+            "value": "AMS1117-3.3",
+            "footprint": "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
+            "quantity": 1,
+            "datasheet": "http://www.advanced-monolithic.com/pdf/ds1117.pdf"
+        },
+        {
+            "reference": "U2",
+            "references": [
+                "U2"
+            ],
+            "value": "ATtiny85-20S",
+            "footprint": "Package_SO:SOIC-8_5.3x5.3mm_P1.27mm",
+            "quantity": 1,
+            "datasheet": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATtiny25-45-85-DataSheet.pdf"
+        },
+        {
+            "reference": "U3",
+            "references": [
+                "U3"
+            ],
+            "value": "I2C_TempSensor",
+            "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+            "quantity": 1,
+            "datasheet": null
+        }
+    ]
+}

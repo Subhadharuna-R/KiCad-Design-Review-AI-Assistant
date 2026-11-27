@@ -1,0 +1,245 @@
+{
+    "total_nets": 12,
+    "nets": [
+        {
+            "net_name": "+3V3",
+            "connections": [
+                {
+                    "component": "C2",
+                    "pin": "1",
+                    "pin_name": null
+                },
+                {
+                    "component": "C3",
+                    "pin": "1",
+                    "pin_name": null
+                },
+                {
+                    "component": "L1",
+                    "pin": "1",
+                    "pin_name": null
+                },
+                {
+                    "component": "R1",
+                    "pin": "1",
+                    "pin_name": null
+                },
+                {
+                    "component": "R2",
+                    "pin": "1",
+                    "pin_name": null
+                },
+                {
+                    "component": "R4",
+                    "pin": "1",
+                    "pin_name": null
+                },
+                {
+                    "component": "U1",
+                    "pin": "2",
+                    "pin_name": "VOUT_2"
+                },
+                {
+                    "component": "U2",
+                    "pin": "8",
+                    "pin_name": "VCC_8"
+                }
+            ]
+        },
+        {
+            "net_name": "+5V",
+            "connections": [
+                {
+                    "component": "C1",
+                    "pin": "1",
+                    "pin_name": null
+                },
+                {
+                    "component": "J1",
+                    "pin": "1",
+                    "pin_name": "Pin_1_1"
+                },
+                {
+                    "component": "U1",
+                    "pin": "3",
+                    "pin_name": "VIN_3"
+                }
+            ]
+        },
+        {
+            "net_name": "/+3V3_SENS",
+            "connections": [
+                {
+                    "component": "L1",
+                    "pin": "2",
+                    "pin_name": null
+                },
+                {
+                    "component": "U3",
+                    "pin": "1",
+                    "pin_name": "VDD_1"
+                }
+            ]
+        },
+        {
+            "net_name": "/LED_A",
+            "connections": [
+                {
+                    "component": "D1",
+                    "pin": "2",
+                    "pin_name": "A_2"
+                },
+                {
+                    "component": "R3",
+                    "pin": "2",
+                    "pin_name": null
+                }
+            ]
+        },
+        {
+            "net_name": "/LED_DRV",
+            "connections": [
+                {
+                    "component": "R3",
+                    "pin": "1",
+                    "pin_name": null
+                },
+                {
+                    "component": "U2",
+                    "pin": "2",
+                    "pin_name": "PB3_2"
+                }
+            ]
+        },
+        {
+            "net_name": "/SCL",
+            "connections": [
+                {
+                    "component": "R2",
+                    "pin": "2",
+                    "pin_name": null
+                },
+                {
+                    "component": "U2",
+                    "pin": "7",
+                    "pin_name": "PB2_7"
+                },
+                {
+                    "component": "U3",
+                    "pin": "4",
+                    "pin_name": "SCL_4"
+                }
+            ]
+        },
+        {
+            "net_name": "/SDA",
+            "connections": [
+                {
+                    "component": "R1",
+                    "pin": "2",
+                    "pin_name": null
+                },
+                {
+                    "component": "U2",
+                    "pin": "5",
+                    "pin_name": "PB0_5"
+                },
+                {
+                    "component": "U3",
+                    "pin": "3",
+                    "pin_name": "SDA_3"
+                }
+            ]
+        },
+        {
+            "net_name": "/SENS_INT",
+            "connections": [
+                {
+                    "component": "R4",
+                    "pin": "2",
+                    "pin_name": null
+                },
+                {
+                    "component": "U3",
+                    "pin": "5",
+                    "pin_name": "INT_5"
+                }
+            ]
+        },
+        {
+            "net_name": "/SENS_INTR",
+            "connections": [
+                {
+                    "component": "U2",
+                    "pin": "6",
+                    "pin_name": "PB1_6"
+                }
+            ]
+        },
+        {
+            "net_name": "GND",
+            "connections": [
+                {
+                    "component": "C1",
+                    "pin": "2",
+                    "pin_name": null
+                },
+                {
+                    "component": "C2",
+                    "pin": "2",
+                    "pin_name": null
+                },
+                {
+                    "component": "C3",
+                    "pin": "2",
+                    "pin_name": null
+                },
+                {
+                    "component": "D1",
+                    "pin": "1",
+                    "pin_name": "K_1"
+                },
+                {
+                    "component": "J1",
+                    "pin": "2",
+                    "pin_name": "Pin_2_2"
+                },
+                {
+                    "component": "U1",
+                    "pin": "1",
+                    "pin_name": "GND_1"
+                },
+                {
+                    "component": "U2",
+                    "pin": "4",
+                    "pin_name": "GND_4"
+                },
+                {
+                    "component": "U3",
+                    "pin": "2",
+                    "pin_name": "GND_2"
+                }
+            ]
+        },
+        {
+            "net_name": "unconnected-(U2-PB4-Pad3)",
+            "connections": [
+                {
+                    "component": "U2",
+                    "pin": "3",
+                    "pin_name": "PB4_3"
+                }
+            ]
+        },
+        {
+            "net_name": "unconnected-(U2-PB5-Pad1)",
+            "connections": [
+                {
+                    "component": "U2",
+                    "pin": "1",
+                    "pin_name": "PB5_1"
+                }
+            ]
+        }
+    ]
+}
